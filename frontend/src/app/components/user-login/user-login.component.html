@@ -1,0 +1,15 @@
+<mat-card class="login-card">
+  <h2>Login</h2>
+  <mat-form-field>
+    <mat-label>Username</mat-label>
+    <input matInput [(ngModel)]="user.username">
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Password</mat-label>
+    <input matInput [(ngModel)]="user.password" type="password">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="login()">Login</button>
+  <p>{{ message }}</p>
+</mat-card>

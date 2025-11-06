@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+  🧠 Smart Social App
+</mat-toolbar>
+
+<div class="main-container">
+  <ng-container *ngIf="!isLoggedIn">
+    <app-user-login (loginSuccess)="onLogin($event)"></app-user-login>
+    <app-user-register (registrationSuccess)="onRegister($event)"></app-user-register>
+  </ng-container>
+
+  <app-dashboard *ngIf="isLoggedIn" [currentUser]="currentUser"></app-dashboard>
+</div>
+

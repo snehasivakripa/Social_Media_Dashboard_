@@ -1,0 +1,16 @@
+<mat-card class="register-card">
+  <h2>Register</h2>
+  
+  <mat-form-field appearance="outline">
+    <mat-label>Username</mat-label>
+    <input matInput [(ngModel)]="user.username">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input matInput [(ngModel)]="user.password" type="password">
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" (click)="register()">Register</button>
+  <p>{{ message }}</p>
+</mat-card>

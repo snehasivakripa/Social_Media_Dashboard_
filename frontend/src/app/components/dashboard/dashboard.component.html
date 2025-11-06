@@ -1,0 +1,36 @@
+<div class="dashboard-container">
+
+  <!-- Create Post Section -->
+  <mat-card class="post-form mat-elevation-z4">
+    <h3>Create Post</h3>
+    <mat-form-field appearance="outline" class="post-input">
+      <textarea matInput [(ngModel)]="newPost.content" placeholder="What's on your mind?" rows="4"></textarea>
+    </mat-form-field>
+    <button mat-flat-button color="primary" (click)="createPost()">Post</button>
+  </mat-card>
+
+  <!-- Posts Section -->
+  <div class="post-list">
+    <app-post-list
+      [posts]="posts"
+      (likeEvent)="like($event)"
+      (commentEvent)="comment($event.post, $event.comment)">
+    </app-post-list>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Friends / Users Section -->
+  <div class="friends-list">
+    <h3>All Users</h3>
+    <div class="friends-grid">
+      <mat-card *ngFor="let user of users" class="friend-card mat-elevation-z2">
+        <div class="friend-info">
+          <span>{{ user.username }}</span>
+          <button mat-stroked-button color="primary" (click)="addFriend(user)">Add Friend</button>
+        </div>
+      </mat-card>
+    </div>
+  </div>
+
+</div>
